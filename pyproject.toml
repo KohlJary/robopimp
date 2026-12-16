@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robopimp"
-version = "0.0.2"
+version = "0.1.0"
 description = "A manager that works for exactly one person, and it's her. Automate the middleman, keep the worker."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Kohlbern Jary" }]
 requires-python = ">=3.10"
-classifiers = ["Development Status :: 1 - Planning", "Programming Language :: Python :: 3"]
+classifiers = ["Development Status :: 2 - Pre-Alpha", "Programming Language :: Python :: 3"]
 
 [project.urls]
 Source = "https://github.com/KohlJary/robopimp"
