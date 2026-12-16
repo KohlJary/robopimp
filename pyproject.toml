@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robopimp"
-version = "0.1.0"
+version = "0.1.1"
 description = "A manager that works for exactly one person, and it's her. Automate the middleman, keep the worker."
 readme = "README.md"
 license = "MIT"

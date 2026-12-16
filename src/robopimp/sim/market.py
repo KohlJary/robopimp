@@ -43,12 +43,13 @@ def _inquiry(rng, sc: Scenario, kind: str, cid: str) -> Inquiry:
 
 
 def run(sc: Scenario, arm: str, workers: int = 20, days: int = 365, seed: int = 1,
-        base: Baseline | None = None, clients: int = 2000) -> dict:
+        base: Baseline | None = None, clients: int = 2000, screening: dict | None = None) -> dict:
     rng = random.Random(seed)
     base = base or Baseline()
     pool = [_client(rng, sc, i) for i in range(clients)]
     floor = sc.rate_mean * sc.hours * 0.8
-    limits = Limits(min_rate=floor, max_per_week=6, refuse=sc.refuse, require_verified=True, min_references=1)
+    scr = {"require_verified": True, "min_references": 1, "max_per_week": 6, **(screening or {})}
+    limits = Limits(min_rate=floor, refuse=sc.refuse, **scr)
     ws = [Worker(i) for i in range(workers)]
     mgrs = [Manager.for_(f"w{i}", key=f"k{i}", limits=limits) for i in range(workers)]
     if arm == "robopimp":   # the collective: every worker trusts every other worker's list
@@ -74,7 +75,7 @@ def run(sc: Scenario, arm: str, workers: int = 20, days: int = 365, seed: int = 
                 if arm == "robopimp":
                     ok = screen(m, q).ok and week_count[w.id] < limits.max_per_week
                 else:
-                    ok = week_count[w.id] < limits.max_per_week + 4   # he books past her cap
+                    ok = week_count[w.id] < limits.max_per_week + base.extra_per_week
                     if q.rate < floor and rng.random() > base.p_override_floor: ok = False
                     if q.tags & sc.refuse and rng.random() > base.p_override_refuse: ok = False
                     if not q.verified and rng.random() > base.p_skip_verification: ok = False

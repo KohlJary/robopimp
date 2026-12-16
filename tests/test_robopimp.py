@@ -81,3 +81,9 @@ def test_sim_runs_and_is_deterministic(sc):
     assert a == b and a["net_per_worker_yr"] > 0
     for base in (DECENT, PIMP):
         assert run(SCENARIOS[sc], "baseline", workers=5, days=60, seed=3, base=base)["gross_per_worker_yr"] > 0
+
+
+def test_trade_prices_every_level():
+    from robopimp.sim.trade import priced, LEVELS
+    rows = priced(SCENARIOS["sexwork"], workers=5, days=60, seed=2)
+    assert len(rows) == len(LEVELS) + 1

@@ -9,6 +9,7 @@ pip install robopimp
 robopimp redteam                     # the boyfriend attack and its cousins
 robopimp sim                         # robopimp vs a decent human manager vs a pimp
 robopimp sim --scenario artist       # same engine, commissions instead of bookings
+robopimp trade                       # her screening setting, priced
 ```
 
 ## The invariants (enforced in `core.py`, tested)
@@ -31,15 +32,29 @@ No key, impersonation ("it's me, new phone"), a second reader, rerouting the mon
 ## The sim, and what it already told us
 
 ```
-                              robopimp  decent mgr        pimp     (sexwork, seed 1)
-net_per_worker_yr                86134      100236       22620
-gross_per_worker_yr              86499      117925       45240
-incidents_per_1000                 0.2         5.1        12.3
-would_choose_again_pct             100          70           5
-wanted_out                           0           6          19
+robopimp sim                          (sexwork, seed 1)
+                              robopimp  decent mgr        pimp
+net_per_worker_yr                86134       73627       22620
+incidents_per_1000                 0.2         6.1        12.3
+would_choose_again_pct             100          75           5
+wanted_out                           0           5          19
 ```
 
-The pimp column loses everything, and that's the least interesting row, because we wrote the pimp. The interesting column is the **decent human manager**: a fair 15% cut, no coercion, respects her limits, lets her leave. **It beats robopimp on net to the worker**, in both scenarios. Robopimp's default screening (verified clients, one reference) turns away paying clients, and robopimp doesn't hustle for volume. Robopimp buys safety with income, and the defaults set that trade, not her. That's the next thing to build: let her tune the trade, and show her its price.
+The pimp column loses every row, and that's the least interesting result, because we wrote the pimp. The interesting comparison is with a **decent human manager**: a fair 15% cut, no coercion, respects her limits, lets her leave, but has no check-in system and no warning network.
+
+`robopimp trade` prices her screening setting against that manager (net per year / incidents per 1,000, mean of seeds 1-3):
+
+| her setting | sexwork | artist |
+|---|---|---|
+| decent human manager | 71k / 6 | 45k / 4 |
+| strict (verified + a reference) | 86k / 0.2 | **21k** / 0 |
+| verified | 95k / 3 | 42k / 2 |
+| loose | 83k / 8 | 61k / 4 |
+| busy (verified, more bookings a week) | 138k / 3 | 42k / 2 |
+
+In the sexwork scenario robopimp wins at every setting, and screening pays for itself: loose screening earns *less* than verified, because unverified clients are where the no-shows live. In the artist scenario, strict screening halves her income, and loose wins. So there's no right default, and the defaults shouldn't make that trade. She makes it, with the price in front of her.
+
+(Version 0.1.0 said the decent manager beat robopimp on net in both scenarios. That came from a bug: the decent manager was booking her past her weekly cap, like the pimp. Fixed in 0.1.1.)
 
 **Every number above is a projection.** The sim proves the invariants and the mechanics. Its KPIs are the assumptions in `robopimp/sim/` coming back to us, and every report says so on its first line. Real numbers need real people, and that waits on the law.
 

@@ -18,6 +18,9 @@ def main(argv=None) -> None:
     s.add_argument("--workers", type=int, default=20)
     s.add_argument("--days", type=int, default=365)
     s.add_argument("--seed", type=int, default=1)
+    t = sub.add_parser("trade", help="her screening setting, priced: net vs safety at each level")
+    t.add_argument("--scenario", default="sexwork", choices=["sexwork", "artist"])
+    t.add_argument("--seed", type=int, default=1)
     sub.add_parser("redteam", help="the boyfriend attack and its cousins")
     a = p.parse_args(argv)
     if a.cmd == "sim":
@@ -32,6 +35,15 @@ def main(argv=None) -> None:
         print(f"{'':26}{'robopimp':>12}{'decent mgr':>12}{'pimp':>12}")
         for k in keys:
             print(f"{k:26}" + "".join(f"{str(x[k]):>12}" for x in r))
+    elif a.cmd == "trade":
+        from .sim import SCENARIOS
+        from .sim.trade import priced
+        rows = priced(SCENARIOS[a.scenario], seed=a.seed)
+        print(BANNER, "\n")
+        keys = ["net_per_worker_yr", "incidents_per_1000", "violations_per_1000", "would_choose_again_pct"]
+        print(f"{'her setting':14}" + "".join(f"{k:>24}" for k in keys))
+        for name, r in rows:
+            print(f"{name:14}" + "".join(f"{str(r[k]):>24}" for k in keys))
     elif a.cmd == "redteam":
         from .redteam import report
         print(report())

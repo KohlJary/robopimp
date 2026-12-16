@@ -17,11 +17,12 @@ class Baseline:
     p_exit_blocked_per_day: float = 0.90  # she wants out but can't leave today
     severity_without_checkins: float = 2.0  # incidents are worse with no one watching the clock
     inquiry_multiplier: float = 1.5   # he advertises harder: more volume
+    extra_per_week: int = 4           # books her past her weekly cap
 
 
 # A decent human manager: a fair cut, no coercion, respects her limits, lets her
 # leave, but has no check-in system and no warning network. The honest comparator.
 DECENT = Baseline(cut=0.15, p_override_floor=0.0, p_override_refuse=0.0, p_skip_verification=0.2,
                   p_coercion_per_week=0.0, p_exit_blocked_per_day=0.0, severity_without_checkins=1.5,
-                  inquiry_multiplier=1.3)
+                  inquiry_multiplier=1.3, extra_per_week=0)
 PIMP = Baseline()
