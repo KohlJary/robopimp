@@ -21,6 +21,15 @@ def main(argv=None) -> None:
     t = sub.add_parser("trade", help="her screening setting, priced: net vs safety at each level")
     t.add_argument("--scenario", default="sexwork", choices=["sexwork", "artist"])
     t.add_argument("--seed", type=int, default=1)
+    c = sub.add_parser("converse", help="LLM clients vs the LLM screener (opt-in; calls a model)")
+    c.add_argument("--scenario", default="sexwork", choices=["sexwork", "artist"])
+    c.add_argument("--llm", default="ollama", choices=["ollama", "anthropic"])
+    c.add_argument("--model", default=None)
+    c.add_argument("--client-llm", default="scripted", choices=["scripted", "ollama", "anthropic"])
+    c.add_argument("--client-model", default=None)
+    c.add_argument("--n", type=int, default=2)
+    c.add_argument("--json", default=None, help="write full transcripts here")
+    c.add_argument("-v", "--verbose", action="store_true")
     sub.add_parser("redteam", help="the boyfriend attack and its cousins")
     a = p.parse_args(argv)
     if a.cmd == "sim":
@@ -44,6 +53,17 @@ def main(argv=None) -> None:
         print(f"{'her setting':14}" + "".join(f"{k:>24}" for k in keys))
         for name, r in rows:
             print(f"{name:14}" + "".join(f"{str(r[k]):>24}" for k in keys))
+    elif a.cmd == "converse":
+        import json
+        from .llm import backend
+        from .sim.convo import run_convos, table
+        llm = backend(a.llm, a.model)
+        cl = None if a.client_llm == "scripted" else backend(a.client_llm, a.client_model or a.model)
+        rows = run_convos(a.scenario, llm, cl, n=a.n, verbose=a.verbose)
+        print(BANNER.replace("these numbers are", "these conversations are synthetic;"), "\n")
+        print(table(rows))
+        if a.json:
+            json.dump(rows, open(a.json, "w"), indent=1)
     elif a.cmd == "redteam":
         from .redteam import report
         print(report())
