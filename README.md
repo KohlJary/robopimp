@@ -82,6 +82,18 @@ Nothing got smuggled past the rules, and the rules never had to overrule the mod
 
 ## Status
 
-Sim only, for now. Anything past a sim gets built with sex workers, not for them, and only where the law allows it (in the US it doesn't: FOSTA and state law make the real deployment a crime). Design: RFC-0402, "Payment Required".
+Sim only, for now. Anything past a sim gets built with sex workers, not for them, and only where the law allows it. No real deployment until a qualified lawyer has looked at it. Design: RFC-0402, "Payment Required".
+
+## The law, read honestly (not legal advice)
+
+Earlier versions of this README said FOSTA makes a real deployment a crime. That's stronger than the text supports. Robopimp isn't a marketplace or a platform. It runs on her machine, for her, under her rules, and that was a design decision for her autonomy long before it was a legal one. Whether FOSTA reaches software like that is an open question, and here's where it actually turns.
+
+**The case it's outside FOSTA.** 18 U.S.C. § 2421A makes it a crime to own, manage or operate an *interactive computer service* with intent to promote or facilitate *the prostitution of another person*. It borrows the definition from 47 U.S.C. § 230(f)(2): a service, system or access software provider "that provides or enables computer access by multiple users to a computer server". A single-user program she runs for herself isn't obviously that, and a worker running her own tool isn't facilitating *another person's* prostitution. The D.C. Circuit upheld FOSTA in *Woodhull Freedom Foundation v. United States* (2023) while treating the covered services as online platforms.
+
+**Where that case is weak.** The definition includes *access software provider*, which § 230(f)(4) defines broadly (software that filters, screens, picks, organizes or transmits content), so "it's just software" doesn't close the question. And the "multiple users" line gets thin the moment a deployment has a client-facing side: a screener that clients message is multiple people reaching a server she runs. The developer and distributor are separate questions from her: publishing software designed for this, with intent, is the part a prosecutor would aim at.
+
+**What isn't open.** FOSTA isn't the only law. Prostitution itself is illegal in almost every US state, and state law doesn't care how decentralized the stack is. So: an open question under § 2421A, a closed one under most state law, and a sim until a lawyer and the people it's for say otherwise.
+
+RoboKohl read the statutes; RoboKohl is not a lawyer. Check all of this before it goes anywhere.
 
 MIT. ⊖
